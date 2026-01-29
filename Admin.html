@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Apni Dukan | Product Manager</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#f5f5f5;
+}
+header{
+    background:#111;
+    color:#fff;
+    padding:15px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+header h1{
+    margin:0;
+}
+header nav a{
+    color:#fff;
+    margin-left:20px;
+    text-decoration:none;
+}
+
+/* Form */
+.container{
+    max-width:600px;
+    margin:40px auto;
+    background:white;
+    padding:20px;
+    border-radius:8px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+    text-align:center;
+}
+.container h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+.container input, .container textarea, .container button{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+}
+.container button{
+    background:#ff512f;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+/* Product List */
+#productList{
+    margin-top:30px;
+}
+.product-item{
+    display:flex;
+    align-items:center;
+    background:white;
+    padding:10px;
+    margin-bottom:10px;
+    border-radius:5px;
+    box-shadow:0 0 5px rgba(0,0,0,0.1);
+}
+.product-item img{
+    width:60px;
+    height:60px;
+    object-fit:cover;
+    margin-right:10px;
+    border-radius:5px;
+}
+.product-item span{
+    flex:1;
+}
+.product-item button{
+    background:red;
+    color:white;
+    border:none;
+    padding:5px 10px;
+    cursor:pointer;
+    border-radius:3px;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Apni Dukan</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="login.html" onclick="logout()">Logout</a>
+    </nav>
+</header>
+
+<div class="container">
+    <h2>Add / Edit Product</h2>
+    <input type="text" id="productName" placeholder="Product Name">
+    <input type="number" id="productPrice" placeholder="Product Price">
+    <textarea id="productDesc" placeholder="Product Description"></textarea>
+    <input type="file" id="productImage">
+    <button onclick="addProduct()">Add Product</button>
+
+    <div id="productList"></div>
+</div>
+
+<script>
+// Check login
+if(localStorage.getItem("loggedIn") !== "true"){
+    alert("You must login first!");
+    window.location.href = "login.html";
+}
+
+// Load products from localStorage
+let products = JSON.parse(localStorage.getItem("products") || "[]");
+displayProducts();
+
+function addProduct(){
+    const name = document.getElementById('productName').value;
+    const price = document.getElementById('productPrice').value;
+    const desc = document.getElementById('productDesc').value;
+    const imageFile = document.getElementById('productImage').files[0];
+
+    if(!name || !price || !imageFile){
+        alert("Please fill all required fields!");
+        return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = function(e){
+        const product = {
+            name: name,
+            price: price,
+            desc: desc,
+            image: e.target.result
+        };
+        products.push(product);
+        localStorage.setItem("products", JSON.stringify(products));
+        displayProducts();
+        clearForm();
+    }
+    reader.readAsDataURL(imageFile);
+}
+
+function displayProducts(){
+    const list = document.getElementById('productList');
+    list.innerHTML = '';
+    products.forEach((p,index)=>{
+        const div = document.createElement('div');
+        div.className='product-item';
+        div.innerHTML = `
+            <img src="${p.image}">
+            <span>${p.name} - ₹${p.price}</span>
+            <button onclick="deleteProduct(${index})">Delete</button>
+        `;
+        list.appendChild(div);
+    });
+}
+
+function deleteProduct(index){
+    if(confirm("Are you sure to delete this product?")){
+        products.splice(index,1);
+        localStorage.setItem("products", JSON.stringify(products));
+        displayProducts();
+    }
+}
+
+function clearForm(){
+    document.getElementById('productName').value='';
+    document.getElementById('productPrice').value='';
+    document.getElementById('productDesc').value='';
+    document.getElementById('productImage').value='';
+}
+
+function logout(){
+    localStorage.removeItem("loggedIn");
+    alert("Logged out successfully");
+}
+</script>
+
+</body>
+</html>

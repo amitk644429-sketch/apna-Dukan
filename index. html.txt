@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Apni Dukan | Shop</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#f5f5f5;
+}
+
+/* Header */
+header{
+    background:#111;
+    color:white;
+    padding:15px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+header h1{
+    margin:0;
+}
+header nav a{
+    color:white;
+    margin-left:20px;
+    text-decoration:none;
+}
+
+/* Hero */
+.hero{
+    background:linear-gradient(to right,#ff512f,#dd2476);
+    color:white;
+    text-align:center;
+    padding:70px 20px;
+}
+.hero h2{
+    font-size:38px;
+}
+.hero p{
+    font-size:18px;
+}
+
+/* Products */
+.products{
+    padding:40px;
+    text-align:center;
+}
+.products h2{
+    margin-bottom:30px;
+}
+.grid{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+.card{
+    background:white;
+    width:220px;
+    padding:15px;
+    border-radius:8px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+.card img{
+    width:100%;
+}
+.card h3{
+    margin:10px 0;
+}
+.card p{
+    font-weight:bold;
+}
+.card a{
+    display:block;
+    margin-top:10px;
+    padding:8px;
+    background:#ff512f;
+    color:white;
+    text-decoration:none;
+}
+
+/* Footer */
+footer{
+    background:#111;
+    color:white;
+    text-align:center;
+    padding:15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Apni Dukan</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="#contact">Contact</a>
+        <a href="https://wa.me/9540772693">🛒 Order</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h2>Welcome to Apni Dukan</h2>
+    <p>Check out our best products and place your order easily!</p>
+</section>
+
+<section class="products" id="products">
+    <h2>Our Products</h2>
+
+    <div class="grid">
+        <div class="card">
+            <img src="https://via.placeholder.com/200">
+            <h3>Product 1</h3>
+            <p>₹999</p>
+            <a href="https://wa.me/9540772693?text=I%20want%20to%20order%20Product%201">Order on WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://via.placeholder.com/200">
+            <h3>Product 2</h3>
+            <p>₹1499</p>
+            <a href="https://wa.me/9540772693?text=I%20want%20to%20order%20Product%202">Order on WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://via.placeholder.com/200">
+            <h3>Product 3</h3>
+            <p>₹1999</p>
+            <a href="https://wa.me/9540772693?text=I%20want%20to%20order%20Product%203">Order on WhatsApp</a>
+        </div>
+    </div>
+</section>
+
+<section class="products" id="contact">
+    <h2>Contact Us</h2>
+    <p>📞 WhatsApp: +91 9540772693</p>
+    <p>📧 Email: amitk644429@email.com</p>
+</section>
+
+<footer>
+    <p>© 2026 Apni Dukan | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>
